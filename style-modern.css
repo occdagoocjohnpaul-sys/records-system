@@ -1,0 +1,637 @@
+/* COLORS (light mode)
+   All colors of the system are stored here as variables.
+   Change a value here and it changes on every page.
+   Example: --accent is the indigo used for links, --ok is the green for "Active". */
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --soft: #f8fafc;
+
+  --accent: #4f46e5;
+  --accent-dark: #4338ca;
+  --accent-soft: #eef2ff;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+
+  --student: #2563eb;
+  --student-soft: #dbeafe;
+  --teacher: #9333ea;
+  --teacher-soft: #f3e8ff;
+
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+/* COLORS (dark mode)
+   Used automatically only when the computer or phone is set to dark mode.
+   It replaces the light colors above with dark ones. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --card: #131c31;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #243049;
+    --soft: #0f172a;
+
+    --accent: #818cf8;
+    --accent-dark: #6366f1;
+    --accent-soft: #1e2347;
+
+    --danger: #f87171;
+    --danger-soft: #3b1518;
+    --ok: #34d399;
+    --ok-soft: #0f2e25;
+
+    --student: #60a5fa;
+    --student-soft: #172554;
+    --teacher: #c084fc;
+    --teacher-soft: #2e1065;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* SIZING RULE
+   Applies to every element on the page.
+   Makes padding and borders count inside an element's width,
+   so boxes do not become wider than you set. */
+* {
+  box-sizing: border-box;
+}
+
+/* PAGE (whole body)
+   Sets the background color, the text color, the font and the text size
+   for every page in the system. margin: 0 removes the white edge around the page. */
+body {
+  margin: 0;
+  font: 15px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* LOGIN / REGISTER / INSTALL PAGE BACKGROUND
+   Only pages that contain the small centered card (.card.narrow) get this.
+   It adds a soft indigo glow at the top left and a purple glow at the bottom right. */
+body:has(.card.narrow) {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.30), transparent 45%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+/* LINKS
+   Every link in the system (e.g. "Edit", "Create an account").
+   Indigo, no underline until you move the mouse over it. */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* MAIN CONTENT AREA
+   The <main> tag that wraps everything under the top bar.
+   Limits the width to 1150px and centers it, with space above and below. */
+main {
+  max-width: 1150px;
+  margin: 28px auto 60px;
+  padding: 0 20px;
+}
+
+/* PAGE TITLES
+   The big headings, such as "Add record", "Edit record", "Log in", "Install". */
+h1 {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* SMALL GRAY TEXT
+   The email shown under each person's name in the records table. */
+small {
+  color: var(--muted);
+}
+
+/* CODE WORDS
+   File names inside messages, such as install.php on the Install page.
+   Shown with a light indigo background. */
+code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* TOP BAR
+   The purple bar at the top of every page after login.
+   position: sticky keeps it visible when you scroll down.
+   justify-content puts the system name on the left and the user on the right. */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow: 0 4px 18px rgba(79, 70, 229, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* SYSTEM NAME (top bar, left)
+   The white "Records System" text. Clicking it goes back to the list page. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+/* RIGHT SIDE OF TOP BAR
+   Holds the username badge and the Log out link, side by side. */
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* USERNAME BADGE (top bar, right)
+   Shows who is logged in, inside a see-through white pill. */
+.top .who {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* LOG OUT LINK (top bar, right)
+   White text with a thin white outline.
+   On hover it fills with a light see-through white. */
+.top nav a {
+  color: #ffffff;
+  padding: 5px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.top nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+}
+
+/* CARD
+   The white box that holds the records list and the Add / Edit form.
+   Has rounded corners, a thin border and a soft shadow so it looks raised. */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+/* SMALL CENTERED CARD
+   Used on the Login, Register and Install pages.
+   max-width keeps it narrow, margin: 70px auto centers it and leaves space at the top.
+   The next three rules center its title, stretch its button to full width,
+   and center the "Already have an account?" text. */
+.card.narrow {
+  max-width: 430px;
+  margin: 70px auto;
+  padding: 34px;
+}
+
+.card.narrow h1 {
+  text-align: center;
+  font-size: 26px;
+}
+
+.card.narrow .btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px;
+}
+
+.card.narrow .hint {
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* FORM LABELS
+   The small gray text above each field, such as "First name" or "Password".
+   display: block puts the label and its field on their own lines. */
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* TEXT FIELDS
+   Every box you type in or choose from: text boxes, dropdowns (Type, Status)
+   and the Notes box. Full width, rounded, with a light background. */
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+/* FIELD WHILE TYPING
+   When you click inside a field: indigo border, white background
+   and a soft indigo glow around it. */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* NOTES BOX
+   Can only be dragged taller or shorter, not wider. */
+textarea {
+  resize: vertical;
+}
+
+/* ADD / EDIT FORM LAYOUT
+   Puts the form fields in two equal columns.
+   A field with class "full" (Notes and the Save button) spans both columns. */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.grid .full {
+  grid-column: 1 / -1;
+}
+
+/* NORMAL BUTTON
+   White button with a thin border, such as Cancel and Search.
+   Gets a light gray background on hover and moves down 1px when clicked. */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  background: var(--soft);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* MAIN COLORED BUTTON
+   The purple button for the important action: "+ Add record", "Save",
+   "Log in", "Create account", "Install". Gets a darker color on hover. */
+.btn.primary,
+.card.narrow .btn {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.btn.primary:hover,
+.card.narrow .btn:hover {
+  background: linear-gradient(135deg, #4338ca, #6d28d9);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.5);
+}
+
+/* DELETE BUTTON
+   The red "Delete" text next to "Edit" in the last column of the table.
+   Looks like a link, but it is a button that sends the delete request. */
+.linkbtn {
+  background: none;
+  border: 0;
+  color: var(--danger);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0 0 10px;
+}
+
+.linkbtn:hover {
+  text-decoration: underline;
+}
+
+/* SUMMARY BOXES (row)
+   The three boxes at the top of the records list: Students, Teachers, Active.
+   Three equal columns with a gap between them. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* SUMMARY BOX (each one)
+   White box with a thick colored line on top.
+   On hover it lifts up 3px. */
+.stats div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+
+.stats div:hover {
+  transform: translateY(-3px);
+}
+
+/* SUMMARY BOX TOP LINE COLORS
+   1st box (Students) = blue, 2nd (Teachers) = purple, 3rd (Active) = green. */
+.stats div:nth-child(1) { border-top-color: var(--student); }
+.stats div:nth-child(2) { border-top-color: var(--teacher); }
+.stats div:nth-child(3) { border-top-color: var(--ok); }
+
+/* SUMMARY BOX TEXT
+   <b> is the big number (for example 25).
+   <span> is the small capital label under it (STUDENTS). */
+.stats b {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* SEARCH ROW
+   The line above the table. The search form is on the left and the
+   "+ Add record" button is on the right. flex-wrap lets the button
+   move to the next line on small screens. */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* SEARCH FORM
+   The search box, the type dropdown and the Search button, in one row.
+   flex: 1 lets it use all the free space in the row.
+   The search box (input) grows to fill what is left. */
+.search {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.search input,
+.search select {
+  margin: 0;
+  width: auto;
+}
+
+.search input {
+  flex: 1;
+}
+
+/* TABLE FRAME
+   The rounded border around the records table.
+   overflow-x: auto adds a sideways scrollbar when the table is too wide for the screen. */
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* TABLE AND CELLS
+   The records table. Each cell has space inside it and a line below it. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+
+/* TABLE HEADER ROW
+   The titles at the top of the table (ID No., Name, Type, ...).
+   Small, bold, capital letters on a light background. */
+th {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* TABLE ROWS
+   Each record. When you move the mouse over a row it turns light indigo.
+   The last row has no bottom line because the frame already has one. */
+tbody tr {
+  transition: background 0.12s;
+}
+
+tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* EDIT / DELETE COLUMN
+   The last column of the table. Keeps "Edit" and "Delete" on one line,
+   pushed to the right. The Delete form is shown inline so it stays beside Edit. */
+.actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.actions form {
+  display: inline;
+}
+
+/* TAGS
+   The small colored pills in the table.
+   Student = blue, Teacher = purple, Active = green, Inactive = gray.
+   The first rule is the shared pill shape; the others set the colors. */
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--line);
+  color: var(--muted);
+}
+
+.tag.student {
+  background: var(--student-soft);
+  color: var(--student);
+}
+
+.tag.teacher {
+  background: var(--teacher-soft);
+  color: var(--teacher);
+}
+
+.tag.active {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.tag.inactive {
+  background: var(--line);
+  color: var(--muted);
+}
+
+/* PAGINATION
+   The row under the table: "12 records" on the left,
+   "‹ Prev  Page 1 of 2  Next ›" on the right.
+   The Prev and Next links look like small outlined buttons. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pager a {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0 4px;
+}
+
+.pager a:hover {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+/* ERROR AND SUCCESS MESSAGES
+   .err = red box with a red line on the left (for example "Wrong username or password.").
+   .ok = green box with a green line on the left (for example "Account created.").
+   The first rule is the shared box shape. */
+.err,
+.ok {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+
+.err {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-left: 4px solid var(--danger);
+}
+
+.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-left: 4px solid var(--ok);
+}
+
+/* HINT TEXT
+   Gray helper text, such as "No records found." or "No account yet?". */
+.hint {
+  color: var(--muted);
+}
+
+/* PHONE SCREENS
+   Everything inside here only applies when the screen is 700px wide or less.
+   The top bar gets smaller, the username badge is hidden, the form fields
+   and the three summary boxes stack in one column, the search form wraps,
+   and the cards get less padding. */
+@media (max-width: 700px) {
+  .top {
+    padding: 12px 16px;
+  }
+
+  .top .who {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    flex-wrap: wrap;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card.narrow {
+    margin: 30px 16px;
+    padding: 24px;
+  }
+}
